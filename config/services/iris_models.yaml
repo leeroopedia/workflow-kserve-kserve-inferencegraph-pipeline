@@ -1,0 +1,11 @@
+# InferenceService definitions for the Iris dataset models
+# Used by sequence, ensemble, and splitter examples
+
+services:
+  - name: sklearn-iris
+    framework: sklearn
+    storage_uri: "gs://kfserving-examples/models/sklearn/1.0/model"
+
+  - name: xgboost-iris
+    framework: xgboost
+    storage_uri: "gs://kfserving-examples/models/xgboost/iris"

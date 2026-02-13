@@ -1,0 +1,33 @@
+graph_name: model-switch
+graph_type: Switch
+namespace: default
+
+# Component InferenceServices (custom containers for switch demo)
+services:
+  - name: single-1
+    container_image: "iamlovingit/bgtest:latest"
+    container_env:
+      target: "single-1"
+    min_replicas: 1
+  - name: single-2
+    container_image: "iamlovingit/bgtest:latest"
+    container_env:
+      target: "single-2"
+    min_replicas: 1
+  - name: single-3
+    container_image: "iamlovingit/bgtest:latest"
+    container_env:
+      target: "single-3"
+    min_replicas: 1
+
+# Graph topology - conditions use GJSON syntax
+nodes:
+  root:
+    router_type: Switch
+    steps:
+      - service_url: "http://single-1.default.example.com/switch"
+        condition: "[@this].#(source==client)"      # object matching
+      - service_url: "http://single-2.default.example.com/switch"
+        condition: "instances.#(intval>10)"          # array matching
+      - service_url: "http://single-3.default.example.com/switch"
+        condition: "instances.#(strval%*red-server*)" # pattern matching

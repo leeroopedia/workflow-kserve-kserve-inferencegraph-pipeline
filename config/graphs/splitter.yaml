@@ -1,0 +1,28 @@
+graph_name: splitter-model
+graph_type: Splitter
+namespace: default
+
+# Component InferenceServices
+services:
+  - name: sklearn-iris
+    framework: sklearn
+    storage_uri: "gs://kfserving-examples/models/sklearn/1.0/model"
+  - name: xgboost-iris
+    framework: xgboost
+    storage_uri: "gs://kfserving-examples/models/xgboost/iris"
+
+# Graph topology
+nodes:
+  root:
+    router_type: Splitter
+    steps:
+      - service_name: sklearn-iris
+        weight: 20
+      - service_name: xgboost-iris
+        weight: 80
+
+# Test input
+test_input:
+  instances:
+    - [6.8, 2.8, 4.8, 1.4]
+    - [6.0, 3.4, 4.5, 1.6]
